@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你的人生剧本 · 你拿的是哪种剧本？</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#17141f;color:#f2eefc;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:24px 20px 48px}
+.cover{text-align:center;padding-top:56px}
+.cover.kicker{font-size:13px;letter-spacing:4px;color:#b7a6e8;margin-bottom:18px}
+.cover h1{font-size:34px;line-height:1.35;font-weight:800}
+.cover h1 em{font-style:normal;color:#e8b34b}
+.cover.sub{margin:18px auto 8px;font-size:15px;line-height:1.8;color:#cdc4e6;max-width:340px}
+.cover.meta{font-size:12px;color:#8f84ad;margin-top:10px}
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#7c5cd6,#a855f7);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:34px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;border:1px solid #4a4066;color:#cdc4e6;font-size:15px}
+.progress{height:6px;background:#2c2740;border-radius:3px;overflow:hidden;margin:6px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#7c5cd6,#e8b34b);border-radius:3px;transition:width.3s}
+.qcount{font-size:12px;color:#8f84ad;text-align:right}
+.qtext{font-size:21px;font-weight:700;line-height:1.55;margin:20px 0 22px}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:12px;border-radius:12px;border:1px solid #3a3352;background:#211c31;color:#f2eefc;font-size:15.5px;line-height:1.5;cursor:pointer}
+.opt:active{border-color:#a855f7;background:#2a2142}
+.opt.sel{border-color:#e8b34b;background:#33264d;box-shadow:0 0 0 1px #e8b34b inset}
+.nav{display:flex;gap:12px;margin-top:20px}
+.nav button{flex:1;padding:14px;border-radius:12px;font-size:15.5px;font-weight:700;cursor:pointer;border:1px solid #4a4066;background:#211c31;color:#cdc4e6}
+.nav button.next{background:linear-gradient(135deg,#7c5cd6,#a855f7);color:#fff;border:none}
+.nav button:disabled{opacity:.35;cursor:not-allowed}
+.poster{background:linear-gradient(160deg,#241d3d,#191423);border:1px solid #453a68;border-radius:20px;padding:28px 22px;text-align:center}
+.poster.lab{font-size:12px;letter-spacing:3px;color:#b7a6e8}
+.poster.pct{font-size:54px;font-weight:800;color:#e8b34b;margin:8px 0 0}
+.poster.rname{font-size:29px;font-weight:800;margin:2px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.tags span{background:#2e2752;border:1px solid #4a4066;padding:5px 12px;border-radius:999px;font-size:12.5px;color:#d9d0f2}
+.sec{text-align:left;margin-top:18px}
+.sec h3{font-size:14px;color:#e8b34b;margin-bottom:6px;letter-spacing:1px}
+.sec p{font-size:14.5px;line-height:1.85;color:#e6e0f5}
+.quote{margin-top:20px;padding:16px;border-radius:12px;background:#2e2752;font-size:15px;line-height:1.8;color:#ffe9b0}
+.second{margin-top:14px;font-size:13px;color:#8f84ad;text-align:center}
+.foot{margin-top:22px;font-size:11.5px;color:#6f6590;text-align:center;line-height:1.7}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#17122b;display:flex;align-items:center;justify-content:center;padding:24px;">
+ <div style="max-width:400px;width:100%;text-align:center;">
+  <div style="font-size:15px;letter-spacing:4px;opacity:.65;margin-bottom:14px;">专 属 测 试 入 口</div>
+  <div style="font-size:26px;font-weight:700;line-height:1.4;margin-bottom:10px;">测测你的人生剧本</div>
+  <p style="font-size:14px;opacity:.75;line-height:1.7;margin:0 0 22px;">下单后你会收到一个8位专属测试码<br>粘贴或输入到下面，就能开始测试</p>
+  <input id="gateCode" placeholder="输入8位测试码" autocomplete="off" autocapitalize="characters"
+   style="width:100%;box-sizing:border-box;padding:15px;font-size:19px;text-align:center;letter-spacing:3px;border-radius:12px;border:2px solid #e8b34b;background:rgba(127,127,127,.08);color:inherit;outline:none;">
+  <div id="gateErr" style="height:22px;color:#e5484d;font-size:13px;margin-top:8px;"></div>
+  <button id="gateBtn" style="width:100%;padding:15px;font-size:17px;font-weight:700;border:none;border-radius:12px;background:#e8b34b;color:#fff;cursor:pointer;">开始测试</button>
+  <p style="font-size:12px;opacity:.55;margin-top:18px;line-height:1.7;">还没有测试码？回小红书店铺下单后自动发货<br>一码一人，请勿转发给他人</p>
+ </div>
+</div>
+
+<div class="wrap">
+<div id="cover" class="cover">
+<div class="kicker">人 生 剧 本 测 试</div>
+<h1>如果人生是一本小说<br>你拿的是<em>哪种剧本</em>？</h1>
+<p class="sub">有人天生是大女主逆袭本，有人是慢慢治愈的田园本，还有人手里的剧本，翻到最后一页才知道全是反转。</p>
+<p class="sub">20道题，测出你的主线剧情、人设和结局走向。</p>
+<button class="btn" onclick="start()">开始测试 →</button>
+<p class="meta">共20题 · 约2分钟 · 10种剧本待认领</p>
+</div>
+
+<div id="quiz" class="hide">
+<div class="progress"><i id="bar" style="width:0%"></i></div>
+<div class="qcount" id="qcount"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav">
+<button id="prevBtn" onclick="prev()">← 上一题</button>
+<button id="nextBtn" class="next" onclick="next()">下一题 →</button>
+</div>
+<p style="font-size:12px;color:#8f84ad;text-align:center;margin-top:10px;">先点选一个答案，再点下一题；选错了可以返回上一题改</p>
+</div>
+
+<div id="result" class="hide"></div>
+</div>
+<script>
+const TYPES={
+NX:{name:"逆袭大女主本",tags:["不服输","越挫越勇","靠自己","爽感拉满"],pct:"主角光环 · 逆风翻盘型",
+setting:"出身普通、开局不利的女主，被看轻、被辜负、被生活按在地上摩擦，却一手烂牌打出了王炸。",
+plot:"你拿到的是全场最差的牌：没背景、没运气，还总有人等着看你笑话。你不哭不闹，把委屈全换成往上爬的力气，一次次在别人以为你完了的时候站起来。当初看轻你的人排着队回头，而你连头都懒得回——你的终点，早就不是他们了。",
+gift:"你的隐藏天赋是「绝地反击」：压力越大，你越清醒。别人崩溃的时候，正是你反超的时候。",
+love:"感情线是强强联手型：能陪你走到最后的人，不会心疼你的脆弱，只会欣赏你的锋芒。",
+scene:"名场面预告：所有人都以为你输定的那场局，你笑着推上全部筹码。",
+quote:"「我这本剧本没有贵人，因为我自己就是。」",
+core:"你的性格底色是「不认命」。你对不公平极其敏感，别人劝你算了的时候，你心里那团火反而烧得更旺。你不是爱出风头，你只是受不了自己明明可以、却被安排在一个不配的位置上。",
+weak:"你的坎是「太硬」。你习惯了什么都自己扛，累到极限也不肯开口求助，还容易因为一句看轻你的话，就赌气做出过激的决定。这一课你要学的是：借力不丢人，示弱也不是输。",
+money:"事业线是典型的后程发力：前期蛰伏、受气、攒本事，中段开始连环翻盘。你适合能靠实力说话、论功行赏的赛道，越是大平台、大竞争，你的逆袭剧本越成立。搞钱靠的是狠劲加复盘——你每次吃亏都记账，这种人迟早把账连本带利讨回来。",
+advice:"①把目标写下来贴在看得见的地方，你是靠目标感活着的人。②收起「全靠自己」的执念，贵人运是被你推开的，不是没有。③赢之前先学会藏，别让所有人提前知道你的牌。",
+letter:"写给主角的信：我知道你这些年咽下去了多少句「算了」。没关系，你的剧本从来不是开局就赢的那种，你的好戏全在后半程。别急，也别回头看那些笑过你的人——他们很快就要仰着头看你了。",
+ratings:[5,2,3,4,2]},
+ZY:{name:"治愈田园本",tags:["慢生活","内心安稳","小确幸","治愈系"],
+setting:"逃离喧嚣的主角，在山野、田园或一座小城里，把日子过成了一首慢慢的诗。",
+plot:"你曾经也在人堆里挤得喘不过气，心里一直有个想停下来的念头。你开始学着把生活调慢：一顿认真的饭、一院子的花、几个说得上话的人，日子有了回甘。你没有成为谁羡慕的大人物，却成了很多人心里最想活成的样子——安稳、富足、不慌张。",
+gift:"你的隐藏天赋是「把日子过好」：再普通的一天，你都能从里面找出一点甜。",
+love:"感情线是细水长流型：没有轰轰烈烈，是每天醒来，那个人都还在身边的小满。",
+scene:"名场面预告：黄昏的院子里，饭菜上桌，所有人都在笑，风都是慢的。",
+quote:"「我的剧本没有高潮，因为每一天都是好日子。」",
+core:"你的性格底色是「知足而清醒」。你不是没有野心，是你比谁都清楚野心的代价。你对幸福的阈值调得很低，一餐一饭、一花一草都能让你满足——这不是躺平，是想通了。",
+weak:"你的坎是「太随和」。你怕冲突、怕麻烦，常常为了成全别人委屈自己，还总替伤害你的人找理由。这一课你要学的是：善良要有边界，安稳的前提，是先护住自己。",
+money:"事业线求的是稳和长久，你不适合高风险高波动的赛道，适合能积累口碑、越老越吃香的行当：手艺、教学、服务、内容、小店。搞钱节奏慢热，但你的钱来得踏实，留得住——你的财富是攒出来的，不是赌出来的。",
+advice:"①给自己的生活留一块「自留地」，谁也不许占用。②学会拒绝，一年说三次「不」，你的日子会松一大截。③定期出门走走，你的治愈力需要大自然充电。",
+letter:"写给主角的信：这个世界总催你跑快点，但你的剧本写的是另一个道理：慢，是一种本事。你已经拥有了很多人终其一生都在找的东西——内心的安稳。守住它，日子会越过越有回甘。",
+ratings:[2,5,1,1,4]},
+XY:{name:"悬疑反转本",tags:["高智商","细节控","不到最后猜不到","层层反转"],
+setting:"表面平静的主角，身边却藏着一连串说不通的细节——而你，是唯一注意到的人。",
+plot:"一件小事让你起了疑心，所有人都说你想多了，只有你知道哪里不对。你不动声色地收集线索，每一个看似无关的人，都在拼图里占了一块。真相每翻一层，就推翻你之前所有的判断。最后一页揭晓时，所有人倒吸一口凉气——而你早就站在终点等他们了。",
+gift:"你的隐藏天赋是「看见别人看不见的」：一句话、一个眼神、一个时间差，都逃不过你。",
+love:"感情线是势均力敌的博弈型：你和他之间永远隔着一层没说破的东西，张力拉满。",
+scene:"名场面预告：你轻飘飘说出一句话，全场安静——原来你什么都知道。",
+quote:"「别急着翻到最后，我的故事，不到最后一页谁也猜不到。」",
+core:"你的性格底色是「好奇加克制」。你天生对「不对劲」敏感，记忆力惊人，别人随口说的话你能记很久，还会在心里自动拼图。你不轻易下结论，因为你知道第一眼看到的，往往是别人想让你看到的。",
+weak:"你的坎是「想太多」。你容易把普通的事想复杂，把自己困在反复推演里，累的是脑子，伤的是睡眠。这一课你要学的是：有些谜底不存在，有些人，真的只是随口一说。",
+money:"事业线适合靠信息差和洞察力吃饭：分析、策划、调查、风控、内容、咨询。你赚钱的方式是「别人看不懂的时候你看懂了」。副业运不错，尤其适合把你的观察力变成文字和作品——你的脑子，就是你最值钱的资产。",
+advice:"①把推演写下来，别全装在脑子里，写出来焦虑就少一半。②留一个完全不用动脑的爱好，给大脑放假。③信任要分级发放，但别把所有人都先当嫌疑人。",
+letter:"写给主角的信：你总是比别人早一步看穿很多事，这让你显得孤独，甚至有点累。但请相信，能看清世界的人，最终也能为自己安排一个最安全的结局。你的最后一页，一定值得前面所有的伏笔。",
+ratings:[3,1,5,3,2]},
+TC:{name:"甜宠团宠本",tags:["被偏爱","好人缘","自带锦鲤","甜度超标"],
+setting:"走到哪里都被温柔以待的主角，不是傻白甜，是真诚换来的满堂偏爱。",
+plot:"你出场时并不耀眼，可谁跟你相处久了，都会忍不住想对你好。低谷有人扶，心愿有人记，连随口提过的小事，都有人替你放在心上。你的人生难题，总在变成团宠现场。你被爱包围着走完全程，还把这份好运，分给了身边每一个人。",
+gift:"你的隐藏天赋是「让人想对你好」：你的真诚和分寸感，是最稀缺的社交货币。",
+love:"感情线是独宠型：全世界都排队，他只给你一个人开后门。",
+scene:"名场面预告：你随口说的一句冷，下一秒，全场的暖气都为你开大了。",
+quote:"「我拿的不是苦情剧本，我是全剧组的团宠。」",
+core:"你的性格底色是「真诚而柔软」。你待人没有算计，记得住别人的小事，舍得夸人，也愿意帮忙。这种人缘不是运气，是你一次次用真心换来的复利。",
+weak:"你的坎是「不会拒绝」。谁找你你都帮，最后累的是自己，还容易被把你的好当成理所当然的人消耗。这一课你要学的是：你的好很贵，要先给值得的人。",
+money:"事业线靠的是口碑和人脉。你适合与人打交道的行当：服务、销售、运营、教育、自媒体——哪里需要信任，哪里就是你的主场。你的贵人运是全剧本里最强的，但记住：人情要记账，帮忙要有价，你的善良值得被定价。",
+advice:"①每月给自己的付出设一个额度，超了就停。②练习把「我看看时间」当口头禅，给自己留拒绝的余地。③对你好的人，要主动回报——你的好运就是这样滚雪球的。",
+letter:"写给主角的信：你总觉得自己没什么特别的，可你不知道，有多少人因为你的一句话、一次帮忙，撑过了很难的日子。被爱包围不是你的运气，是你应得的回礼。往后也要这样活，温暖，但有分寸。",
+ratings:[3,4,1,1,5]},
+JH:{name:"江湖快意本",tags:["洒脱","讲义气","不拘小节","快意恩仇"],
+setting:"背一把剑、揣一壶酒的主角，路见不平就出手，爱恨都写在脸上，从不为难自己。",
+plot:"你天生不是能在格子间里坐住的人，心里一直装着远方和自由。你一路结交一路告别，帮过的人遍布天涯，吃过的亏都成了酒桌上的笑谈。你没有攒下多少家业，却攒下了满江湖的名声：提起你，人人都竖大拇指。",
+gift:"你的隐藏天赋是「在哪都能活」：适应力极强，给你什么局，你都能玩成自己的主场。",
+love:"感情线是相逢何必曾相识型：来时轰轰烈烈，去留也都体面，不纠缠、不回头。",
+scene:"名场面预告：众人还在犹豫，你已经拍桌而起——这事，我管定了。",
+quote:"「我的剧本没有弯弯绕，爱憎分明，快意平生。」",
+core:"你的性格底色是「直」。喜恶写在脸上，承诺重于千金，看不惯的事绝不装看不见。你活得累，但活得敞亮，身边的人都知道：跟你打交道，不用猜。",
+weak:"你的坎是「太冲」。你的嘴和拳头常常比脑子快，容易因为一时义气吃大亏，也容易得罪不该得罪的人。这一课你要学的是：侠气要有，但出鞘之前，先看清对方是谁。",
+money:"事业线不适合论资排辈、讲究人情世故的地方，适合凭本事闯的江湖：创业、销售、户外、体育、自由职业。你的钱来得快去得也快，攒钱是你的终身课题——建议你设一个「冲动冷静期」，大额消费先过夜。",
+advice:"①说话前先过三秒，你省下的麻烦会超乎想象。②交一两个沉稳的朋友，关键时刻他们能拉住你。③把义气用在值得的人身上，别为面子买单。",
+letter:"写给主角的信：这个时代圆滑的人太多，像你这样直来直去的，反而成了稀缺品。你的路会比别人多些风浪，但也会多些真朋友和真故事。愿你一生快意，归来仍是少年。",
+ratings:[4,2,2,3,3]},
+YL:{name:"远方公路本",tags:["在路上","自由至上","故事收集者","风的方向"],
+setting:"一张地图、一只背包的主角，人生信条是：世界那么大，每一站都是新的开始。",
+plot:"你对一成不变的日子有天然的过敏，总觉得人生不该只有一个版本。你一路走一路看，在不同的城市短暂停靠，收集故事、朋友和意想不到的自己。你最终会不会停下来没人知道，但你走过的路，已经比大多数人的一生都精彩。",
+gift:"你的隐藏天赋是「随时重新开始」：归零对别人是灾难，对你只是下一站的起点。",
+love:"感情线是同行者型：最好的那个人，不会把你拴在原地，而是陪你一起看世界。",
+scene:"名场面预告：清晨的公路上，你摇下车窗，风灌进来，新的一章开始了。",
+quote:"「我的剧本没有固定片场，整个世界都是。」",
+core:"你的性格底色是「自由至上」。你对重复和束缚有生理性的排斥，新鲜感是你的氧气。你适应力极强，行李一收就能换一座城市生活，这种本事，多数人一辈子都学不会。",
+weak:"你的坎是「难安定」。你容易在一段关系、一个工作刚要扎根的时候就想逃，还容易把「还没玩够」当成拖延重要决定的借口。这一课你要学的是：停下来不是被困住，选一个地方深耕，也是另一种远方。",
+money:"事业线适合移动型、项目型的工作：旅游、摄影、内容创作、外贸、销售、远程办公。你的收入会跟着你的脚步波动，所以一定要给自己建一个「在路上基金」：存够六个月生活费，你的自由才真的自由。",
+advice:"①每年留一次说走就走的旅行，但日常要有一个能持续赚钱的技能兜底。②重要决定用「一年后会不会后悔」来称一称。③找一个能随时回去的地方或人，那是你浪迹天涯的底气。",
+letter:"写给主角的信：很多人一辈子都困在同一个邮编里，而你已经替他们看过了山川湖海。别怕自己和别人不一样，你的剧本本来就不是写给格子间的。愿你走遍世界，最后停在自己最喜欢的那一站。",
+ratings:[3,3,2,2,3]},
+KG:{name:"默默开挂本",tags:["低调","扮猪吃虎","实力深藏","后劲十足"],
+setting:"看起来最不起眼的主角，总在所有人不注意的时候，悄悄把实力练到了顶级。",
+plot:"你在人群里毫无存在感，没人把你当回事，你也不解释。别人热闹的时候你在积累，别人在表现的时候你在打磨。机会来临前，你已经准备了很久很久。你出手的那一刻，所有人才发现：原来全场最强的人，一直坐在角落里。",
+gift:"你的隐藏天赋是「延迟爆发」：你不是不行，你只是在等属于你的那一局。",
+love:"感情线是日久生情型：看懂你的人，会越相处越上头——你这人，耐看。",
+scene:"名场面预告：全场束手无策，你平静地站起来，三分钟，解决。",
+quote:"「我不抢开场，因为压轴的，从来都是我。」",
+core:"你的性格底色是「耐得住」。你不爱表现，不争一时的高下，能把一件枯燥的事重复做一千遍。这种延迟满足的能力，是所有剧本里最稀缺的——多数人输，就是输在等不起。",
+weak:"你的坎是「太能忍」。你容易把「再等等」等过了头，机会不等人，有些窗口错过了就是错过了；你还不擅长展示自己，功劳常常被会说的人领走。这一课你要学的是：实力要配上声量，酒香也怕巷子深。",
+money:"事业线是大器晚成型：技术、研究、手艺、工程、数据——越需要沉淀的领域越适合你。你的收入曲线前期平缓，后期陡峭，属于一旦爆发就很难被替代的类型。投资运也不错，前提是只投你真正研究透的东西。",
+advice:"①每季度主动汇报一次你的成果，让该看见的人看见。②给等待设期限：等可以，但要等得有节点。③学一项展示型技能（写作、演讲、做账号），它是你实力的放大器。",
+letter:"写给主角的信：我知道你被忽视过很多次，也怀疑过自己是不是真的不行。听好：你不是不行，你只是在等属于你的那一局。继续攒你的本事，等风来的时候，全场都会想起角落里的你。",
+ratings:[4,2,3,2,2]},
+QM:{name:"棋局谋略本",tags:["走一步看十步","情绪稳定","天生操盘手","笑里藏锋"],
+setting:"不动声色的主角，人生如棋：别人争一时输赢，你算的是整盘的结局。",
+plot:"你从小就比同龄人多想一步，不争抢、不冲动，先看清局势再落子。你结交谁、放弃谁、什么时候出手，都经过计算。看似吃亏的每一步，都是在为后面十步铺路。棋至终盘，人们才看懂你最初那步闲棋的用意——满盘皆活，你赢得不动声色。",
+gift:"你的隐藏天赋是「布局」：你赢的从来不是运气，是比所有人早看懂了结局。",
+love:"感情线是高手过招型：能入你眼的人，必须先接得住你的试探。",
+scene:"名场面预告：对手得意洋洋时，你端起茶杯笑了一下：你以为的赢，是我让的。",
+quote:"「我的剧本里没有冲动，只有落子无悔。」",
+core:"你的性格底色是「谋」。你情绪稳定得可怕，越是大场面你越冷静。你享受的不是赢本身，而是布局、推演、收官的全过程——人生对你来说，是一盘大棋。",
+weak:"你的坎是「算得太满」。你容易把感情也当棋局算，错过真心的时刻；也容易因为等一个完美时机，迟迟不肯落子。这一课你要学的是：有些事不靠算，靠敢；有些人不是棋子，是同路人。",
+money:"事业线适合操盘型角色：管理、投资、商务、策划、创业。你的搞钱方式是典型的「认知变现」：别人还在看热闹，你已经算完了三步之后。风险点在于过度自信——给自己留一条不押注的退路，是你必须守的纪律。",
+advice:"①大事算三步，小事别算了，省点心力。②对家人和爱人，把计算关掉，真诚就是最高级的谋略。③每年复盘一次你的「棋谱」，你会发现自己赢的局都有同一个规律。",
+letter:"写给主角的信：你这一生算赢了很多局，但希望你记住：最值得赢的那一局，不需要算计，就是把日子过成自己想要的样子。你已经有掀翻棋盘的能力了，愿你余生更多时候，是笑着落子的。",
+ratings:[4,1,4,3,1]},
+RX:{name:"青春热血本",tags:["全力以赴","伙伴情谊","不留遗憾","燃系主角"],
+setting:"一群少年、一件傻事、一个夏天——主角的人生信条是：输可以，怂不行。",
+plot:"你有一件特别想做成的事，和一群愿意陪你一起疯的人。训练、失败、争吵、和好，你们把最笨拙也最真诚的力气，全砸在同一个目标上。不管最后赢没赢，你们都不会后悔——因为那段拼尽全力的日子，本身就是奖杯。",
+gift:"你的隐藏天赋是「感染力」：你一认真，身边的人都会被你点燃。",
+love:"感情线是并肩作战型：喜欢你的方式，是陪你一起赢，也陪你一起输。",
+scene:"名场面预告：最后一分钟，全场屏住呼吸，你喊出了那句憋了很久的话。",
+quote:"「我的剧本可以输，但绝不能没有拼过。」",
+core:"你的性格底色是「燃」。你有极强的胜负欲和感染力，一旦认定目标，整个人都会发光。你重感情、讲团队，一个人赢没意思，一群人一起赢才叫爽。",
+weak:"你的坎是「上头快，降温也快」。三分钟热度是你最大的敌人，热情退潮期最容易放弃；你还容易为了集体委屈自己，硬撑到透支。这一课你要学的是：热血要配长跑的节奏，学会在低谷期匀速前进。",
+money:"事业线适合竞争型、团队型的赛道：销售、体育、创业、内容、竞技类行业。你的收入和状态强相关——状态在，钱就不会差。建议你找一个长期目标把热情锚住，再用一个个小胜利给自己续火。",
+advice:"①把大目标拆成每周都能完成的小目标，靠成就感续航。②找一个能互相监督的搭子，你是最吃氛围的人。③输的时候别急着换赛道，先复盘——你的问题多半是节奏，不是方向。",
+letter:"写给主角的信：你的青春不会因为年龄过去，因为你心里那团火一直在。往后的人生还会有很多场硬仗要打，愿你永远有并肩的人，永远敢在最后一分钟喊出那句话：还没完呢。",
+ratings:[5,2,2,3,3]},
+CS:{name:"重生改命本",tags:["手握剧透","弥补遗憾","清醒果断","第二次机会"],
+setting:"带着记忆重来一次的主角，这一次，所有的坑都绕开，所有的遗憾都亲手改写。",
+plot:"你比任何人都清楚，哪些人会辜负你、哪些选择会后悔——因为你已经在心里预演过一遍人生。你提前布局、果断止损，该珍惜的加倍珍惜，该远离的绝不回头。命运的剧本被你改得面目全非，而这一次，结局是你自己写的。",
+gift:"你的隐藏天赋是「预判」：你总能提前一步闻到风险和机会的味道。",
+love:"感情线是双向救赎型：这一世，你不会再错过那个对的人了。",
+scene:"名场面预告：所有人还在原地踏步，你已经笑着走在了他们前面。",
+quote:"「如果人生能重来，我的剧本，我自己写。」",
+core:"你的性格底色是「清醒」。你比同龄人多一份后怕感，做决定前总会先想「上次就是在这里摔的」。你对人性的判断很准，因为你已经在心里把很多关系预演过结局了。",
+weak:"你的坎是「遗憾感太重」。你容易反复回想「如果当时……」，把现在过成了给过去还债。这一课你要学的是：过去的剧本已经杀青了，你手里这本，是新的。",
+money:"事业线是纠错型选手：你特别擅长避开别人踩过的坑，适合风控、运营、咨询、二手赛道里捡漏翻盘。搞钱上你的优势是止损快、出手准——别人贪的时候你收，别人怕的时候你进，前提是只用闲钱验证你的预判。",
+advice:"①列一张「绝不再犯清单」，贴在手机壳里，比鸡汤管用。②对过去的人和事，练习一句「到此为止」。③把你的预判用在未来上，别用在懊悔上——同样的天赋，方向不同，人生完全不同。",
+letter:"写给主角的信：你总觉得自己错过了很多，可你有没有想过，正是那些错过，把你磨成了现在这个清醒又果断的人。这一世的剧本才刚刚展开，别再回头了，往前走，每一页都是新的。",
+ratings:[4,2,4,4,3]}
+};
+const Q=[
+["如果给你放一年长假，你最想拿它干什么？",[["找个慢地方住下来，把日子认真过好",["ZY","YL"]],["学一门能翻身的本事，回来惊艳所有人",["NX","KG"]],["背起包，把想去的地方全走一遍",["YL","JH"]],["睡到自然醒，见想见的人，吃想吃的饭",["TC","ZY"]]]],
+["被人当众看轻的时候，你的第一反应是？",[["笑笑不说话，心里已经在布局了",["QM","KG"]],["记下来，这口气迟早要争回来",["NX","CS"]],["无所谓，转身就走，不值得",["JH","YL"]],["有点难过，但朋友一哄就好了",["TC","RX"]]]],
+["你最受不了哪种生活？",[["一眼看到头、毫无变化的日子",["YL","RX"]],["勾心斗角、说话要绕三圈的环境",["ZY","TC"]],["明明努力了却一直不被看见",["NX","KG"]],["处处受制于人、不能自己做主",["JH","CS"]]]],
+["朋友眼中的你，最像哪一句？",[["看着不声不响，其实最有主意",["KG","QM"]],["天生的气氛组，哪里有你哪里热闹",["RX","TC"]],["心思细，谁有事都爱找你商量",["XY","QM"]],["说走就走，谁也留不住你",["YL","JH"]]]],
+["如果能提前知道一件事，你最想知道什么？",[["谁是真心对我好的人",["XY","TC"]],["我将来会过上什么样的日子",["CS","NX"]],["哪条路最适合我走",["QM","ZY"]],["不用知道，未知才有意思",["JH","RX"]]]],
+["遇到一个特别难的机会，你会？",[["先算清楚胜算，再决定要不要出手",["QM","XY"]],["管它难不难，先冲了再说",["RX","NX"]],["默默准备很久，等时机到了再出手",["KG","CS"]],["随缘吧，是我的跑不掉",["ZY","YL"]]]],
+["你最想被别人怎么评价？",[["这人靠谱，本事是真大",["KG","NX"]],["和她在一起特别舒服、特别治愈",["ZY","TC"]],["这人太聪明了，千万别跟她耍心眼",["QM","XY"]],["她活得真洒脱，我羡慕她",["YL","JH"]]]],
+["深夜睡不着的时候，你脑子里最多的是什么？",[["复盘白天的事，总觉得有个细节不对",["XY","CS"]],["想以后的路，越想越睡不着",["NX","QM"]],["想念一些人、一些没说出口的话",["TC","ZY"]],["想下一次出发，去没去过的地方",["YL","RX"]]]],
+["选一种最像你的天气？",[["闷热后的一场暴雨，来得猛去得也快",["RX","JH"]],["秋天傍晚的风，舒服得刚刚好",["ZY","TC"]],["起雾的清晨，看不清路但很神秘",["XY","QM"]],["冬天的太阳，不耀眼但一直暖着",["KG","ZY"]]]],
+["如果必须组队完成一件大事，你想当什么角色？",[["定战略的那个人",["QM","NX"]],["冲在最前面的那个人",["RX","JH"]],["默默把最难部分搞定的那个人",["KG","XY"]],["把大家凝聚在一起的那个人",["TC","ZY"]]]],
+["你对「吃亏」这件事怎么看？",[["吃亏可以，但要吃在明处、换回东西",["QM","CS"]],["吃一次记一次，同样的亏绝不吃第二次",["CS","NX"]],["和朋友之间不算这个",["JH","TC"]],["小事不计较，大事不含糊",["KG","ZY"]]]],
+["哪种画面最让你心动？",[["站在高处，看自己打下的江山",["NX","QM"]],["小院里炊烟升起，爱的人在等你吃饭",["ZY","TC"]],["公路尽头是海，车里放着喜欢的歌",["YL","JH"]],["谜底揭晓那一刻，所有人恍然大悟",["XY","KG"]]]],
+["你的手机相册里，最多的是什么？",[["沿途的风景和路上的见闻",["YL","RX"]],["和朋友家人的合照",["TC","ZY"]],["截图保存的资料、计划和灵感",["QM","KG"]],["一些别人看不懂、但你觉得有线索的照片",["XY","CS"]]]],
+["如果人生可以存档重来，你最想改什么？",[["在关键选择上，选另一条路",["CS","NX"]],["早一点离开消耗我的人和事",["CS","JH"]],["其实不想改，现在这样挺好",["ZY","TC"]],["想看看平行世界里另一个我",["XY","YL"]]]],
+["你做事的风格更像哪种？",[["谋定而后动，出手就不留余地",["QM","NX"]],["想到就做，热情能传染一屋子人",["RX","TC"]],["不声不响，做完才让人知道",["KG","ZY"]],["随性而为，船到桥头自然直",["JH","YL"]]]],
+["哪句话最戳你？",[["「三十年河东，三十年河西」",["NX","CS"]],["「人间烟火气，最抚凡人心」",["ZY","TC"]],["「真相，永远只有一个」",["XY","QM"]],["「世界那么大，我想去看看」",["YL","JH"]]]],
+["朋友遇到麻烦来找你，你通常是？",[["帮他分析局势，找出最优解",["QM","XY"]],["二话不说，先帮了再说",["JH","RX"]],["陪着他、哄着他，情绪价值拉满",["TC","ZY"]],["悄悄把事办了，都不让他知道",["KG","CS"]]]],
+["你最怕哪种结局？",[["拼尽全力，最后还是输了",["RX","NX"]],["活成了自己最讨厌的样子",["CS","JH"]],["身边的人一个个走散了",["TC","ZY"]],["一辈子被困在同一个地方",["YL","QM"]]]],
+["如果你的故事要有一个主题曲，它应该是？",[["燃到让人想立刻站起来的",["RX","NX"]],["温柔治愈的，听着就想回家",["ZY","TC"]],["悬疑感拉满的，结尾还有反转",["XY","KG"]],["自由辽阔的，像风吹过草原",["YL","JH"]]]],
+["最后一个问题：你希望自己的人生，最终是什么感觉？",[["赢得漂亮，不留遗憾",["NX","QM"]],["平平淡淡，但都是幸福",["ZY","TC"]],["精彩到值得写成一本书",["XY","RX"]],["自由自在，谁也定义不了我",["YL","JH"]]]]
+];
+let step=0,answers=new Array(Q.length).fill(-1);
+function start(){document.getElementById('cover').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){
+ document.getElementById('bar').style.width=(step/Q.length*100)+'%';
+ document.getElementById('qcount').textContent=(step+1)+' / '+Q.length;
+ document.getElementById('qtext').textContent=Q[step][0];
+ const box=document.getElementById('opts');box.innerHTML='';
+ Q[step][1].forEach(function(o,i){
+   const b=document.createElement('button');b.className='opt'+(answers[step]===i?' sel':'');b.textContent=o[0];
+   b.onclick=function(){answers[step]=i;show();};
+   box.appendChild(b);});
+ document.getElementById('prevBtn').disabled=(step===0);
+ const nb=document.getElementById('nextBtn');
+ nb.disabled=(answers[step]===-1);
+ nb.textContent=(step===Q.length-1)?'查看我的剧本 →':'下一题 →';
+}
+function prev(){if(step>0){step--;show();}}
+function next(){if(answers[step]===-1)return;if(step>=Q.length-1){finish();}else{step++;show();}}
+function calcScores(){const s={};answers.forEach(function(ai,qi){if(ai<0)return;const o=Q[qi][1][ai];s[o[1][0]]=(s[o[1][0]]||0)+2;s[o[1][1]]=(s[o[1][1]]||0)+1;});return s;}
+function finish(){
+ document.getElementById('quiz').classList.add('hide');
+ const scores=calcScores();
+ let arr=Object.keys(TYPES).map(function(k){return [k,scores[k]||0];}).sort(function(a,b){return b[1]-a[1];});
+ const top=arr[0],second=arr[1],t=TYPES[top[0]];
+ const pct=Math.min(96,76+top[1]);
+ document.getElementById('result').innerHTML=
+ '<div class="poster"><div class="lab">你 的 人 生 剧 本 是</div>'
+ +'<div class="pct">'+pct+'%</div>'
+ +'<div class="rname">《'+t.name+'》</div>'
+ +'<div style="color:#b7a6e8;font-size:13px;">'+t.pct+'</div>'
+ +'<div class="tags">'+t.tags.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'
+ +'<div class="sec"><h3>主 角 设 定</h3><p>'+t.setting+'</p></div>'
+ +'<div class="sec"><h3>核 心 性 格 底 色</h3><p>'+t.core+'</p></div>'
+ +'<div class="sec"><h3>剧 情 走 向</h3><p>'+t.plot+'</p></div>'
+ +'<div class="sec"><h3>剧 本 指 数</h3><p>'+['爽感','治愈','反转','虐度','甜度'].map(function(n,i){return n+' '+'★'.repeat(t.ratings[i])+'☆'.repeat(5-t.ratings[i]);}).join('　')+'</p></div>'
+ +'<div class="sec"><h3>隐 藏 天 赋</h3><p>'+t.gift+'</p></div>'
+ +'<div class="sec"><h3>事 业 与 搞 钱 线</h3><p>'+t.money+'</p></div>'
+ +'<div class="sec"><h3>剧 本 里 的 坎</h3><p>'+t.weak+'</p></div>'
+ +'<div class="sec"><h3>感 情 线</h3><p>'+t.love+'</p></div>'
+ +'<div class="sec"><h3>名 场 面 预 告</h3><p>'+t.scene+'</p></div>'
+ +'<div class="sec"><h3>给 主 角 的 3 条 建 议</h3><p>'+t.advice+'</p></div>'
+ +'<div class="sec"><h3>写 给 主 角 的 信</h3><p>'+t.letter+'</p></div>'
+ +'<div class="quote">'+t.quote+'</div></div>'
+ +'<div class="second">你的隐藏副线剧本是：《'+TYPES[second[0]].name+'》</div>'
+ +'<button class="btn ghost" onclick="location.reload()">重新测一次</button>'
+ +'<div class="foot">趣味测试 · 结果仅供娱乐与自我探索<br>截图你的剧本，分享给朋友看看他们是什么本</div>';
+ document.getElementById('result').classList.remove('hide');
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+(function(){
+ var HASHES=new Set(["105b90", "12f410e9", "13e94154", "14d1891a", "150994af", "1654f8bc", "188aadc0", "18ee2229", "196234b", "1b8d5cd8", "1dc78eb6", "20e1a05a", "21ae515e", "227c0323", "22f94f97", "2381ca42", "248a00ec", "26d606b", "2782de8d", "281838c8", "282376bc", "2a3e759f", "2a88fcad", "2ae4ee07", "2b3752f", "2c12234f", "2d3cf8f0", "2ebb7267", "2f304737", "30281545", "33efb5e", "34309f3d", "350fcf8c", "38359112", "3a10daaa", "3bb313fa", "3bd1c45b", "3bf85b8f", "3ee87bdf", "3f78726d", "3f7f9812", "3fd7f217", "40c0ed4a", "4558bc8d", "4560b5ba", "4629f5b8", "46e2deea", "4784bbed", "493343b8", "4a52d6d", "4b00135c", "4b79dedb", "4d98bf2c", "4dfd4496", "4e807bf4", "4f0632fd", "4f24846e", "51704631", "51e1cd1c", "51f3958b", "545828eb", "555e3e2a", "55aa3e45", "55c6b609", "55f6445f", "57ab62d8", "588e3c01", "5ac20e8e", "5b8d1693", "5b9fde57", "5c06051b", "5d150164", "5de2ed45", "5deb0d60", "5e4f7aff", "5e71dadb", "6346cf2f", "6399b314", "677c68c8", "67afc5b2", "695fd13b", "6b5ede21", "6dfbd578", "6f80908a", "6f87f6d7", "71a0712", "72583c6", "73d8130e", "7407d995", "743af868", "746cb63a", "74921719", "75cda6db", "769844c3", "76c167e8", "785e7fef", "787c1949", "79659c61", "7a261679", "7ba37f44", "7ce2299e", "7e5e4de6", "831fe34c", "83232594", "841b5eb8", "856c38ed", "86b9241a", "86fb78c9", "8701118b", "8ac08352", "8bf4291a", "8c48bcec", "8d9d397c", "8e322856", "8ed28892", "8eecb9c4", "8f3cb6c4", "957ae08f", "96eb3beb", "977695b8", "9a65fa66", "9c365010", "9d27e6a7", "9ea8c195", "9ecac87d", "9f23f983", "9f465d6", "9f7b33d1", "a00beef8", "a02d34b0", "a136db53", "a17e05f6", "a230c55e", "a378ec3a", "a492934e", "a572aa", "a60b6551", "a730b1dc", "a9373b06", "a95efeb", "aa68cc40", "ae8cd10e", "aed43e94", "aed68a43", "b0610c53", "b0f013b4", "b5c70908", "b5e68551", "b9d2b234", "be1fd7a8", "be7c3f55", "bf5be45e", "c0e877d4", "c4aee8b", "c57b246e", "c7531e8", "c960287", "cbf8d881", "cd37555f", "cd4243b7", "d19e330c", "d1a15187", "d2a80a81", "d3a1ab44", "d4017ed8", "d5938365", "d5a0530d", "d5b83347", "d9b2d892", "d9f946f3", "dc5a9803", "dd45d866", "ddcd95d7", "de10efc9", "de87ad9a", "df4fb2ce", "e03d8d94", "e03e01f9", "e19a8698", "e3126999", "e3294294", "e4538084", "e7a90fea", "e7cc01a", "e8017a7d", "e89f0823", "e8a57966", "e96b8783", "eb191be5", "eb5b8a63", "ec4a8480", "eec20e00", "eecb05a6", "f0915825", "f0b351a6", "f15e72b6", "f268e0e8", "f28dde31", "f2fc4ef2", "fe4ba27b"]), KEY="gate_ok_life";
+ function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16);}
+ function ok(code){
+   code=(code||"").toUpperCase().replace(/[\s\-]/g,"");
+   if(code.length!==8) return false;
+   return HASHES.has(fnv(code));
+ }
+ var gate=document.getElementById("gate");
+ if(localStorage.getItem(KEY)==="1"){ gate.style.display="none"; return; }
+ document.getElementById("gateBtn").addEventListener("click",function(){
+   var v=document.getElementById("gateCode").value;
+   if(ok(v)){ localStorage.setItem(KEY,"1"); gate.style.display="none"; }
+   else{ document.getElementById("gateErr").textContent="测试码不对，检查一下有没有输错（8位字母数字）"; }
+ });
+ document.getElementById("gateCode").addEventListener("keydown",function(e){ if(e.key==="Enter") document.getElementById("gateBtn").click(); });
+})();
+</script>
+</body>
+</html>

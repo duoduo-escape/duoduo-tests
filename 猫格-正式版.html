@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你家猫是哪种人格 · 还有你俩的CP匹配度</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#1d1710;color:#fdf6ea;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:24px 20px 48px}
+.cover{text-align:center;padding-top:52px}
+.cover.kicker{font-size:13px;letter-spacing:4px;color:#e8b34b;margin-bottom:18px}
+.cover h1{font-size:33px;line-height:1.4;font-weight:800}
+.cover h1 em{font-style:normal;color:#ff9d5c}
+.cover.sub{margin:18px auto 8px;font-size:15px;line-height:1.8;color:#e8dcc4;max-width:350px}
+.cover.meta{font-size:12px;color:#a3906d;margin-top:10px}
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff9d5c,#f76b8a);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:32px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;border:1px solid #57462e;color:#e8dcc4;font-size:15px}
+.progress{height:6px;background:#38301f;border-radius:3px;overflow:hidden;margin:6px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff9d5c,#f76b8a);border-radius:3px;transition:width.3s}
+.qcount{font-size:12px;color:#a3906d;text-align:right}
+.qphase{font-size:12px;color:#e8b34b;letter-spacing:2px;margin-top:14px}
+.qtext{font-size:21px;font-weight:700;line-height:1.55;margin:8px 0 22px}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:12px;border-radius:12px;border:1px solid #4d3f27;background:#2a2115;color:#fdf6ea;font-size:15.5px;line-height:1.5;cursor:pointer}
+.opt:active{border-color:#ff9d5c;background:#38291a}
+.opt.sel{border-color:#e8b34b;background:#4a3018;box-shadow:0 0 0 1px #e8b34b inset}
+.nav{display:flex;gap:12px;margin-top:20px}
+.nav button{flex:1;padding:14px;border-radius:12px;font-size:15.5px;font-weight:700;cursor:pointer;border:1px solid #57462e;background:#2a2115;color:#e8dcc4}
+.nav button.next{background:linear-gradient(135deg,#ff9d5c,#f76b8a);color:#fff;border:none}
+.nav button:disabled{opacity:.35;cursor:not-allowed}
+.poster{background:linear-gradient(160deg,#332619,#201812);border:1px solid #6b5433;border-radius:20px;padding:28px 22px;text-align:center}
+.poster.lab{font-size:12px;letter-spacing:3px;color:#e8b34b}
+.poster.pct{font-size:52px;font-weight:800;color:#ff9d5c;margin:8px 0 0}
+.poster.rname{font-size:29px;font-weight:800;margin:2px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.tags span{background:#453521;border:1px solid #6b5433;padding:5px 12px;border-radius:999px;font-size:12.5px;color:#f5e6c8}
+.sec{text-align:left;margin-top:18px}
+.sec h3{font-size:14px;color:#e8b34b;margin-bottom:6px;letter-spacing:1px}
+.sec p{font-size:14.5px;line-height:1.85;color:#f7ecd7}
+.cpbox{margin-top:20px;padding:18px;border-radius:14px;background:#453521;text-align:left}
+.cpbox.cpt{font-size:17px;font-weight:800;color:#ffd9a8}
+.cpbox.cpp{font-size:30px;font-weight:800;color:#f76b8a}
+.cpbox p{font-size:14.5px;line-height:1.85;color:#f7ecd7;margin-top:6px}
+.quote{margin-top:16px;padding:16px;border-radius:12px;background:#2a2115;font-size:15px;line-height:1.8;color:#ffe9b0;text-align:left}
+.second{margin-top:14px;font-size:13px;color:#a3906d;text-align:center}
+.foot{margin-top:22px;font-size:11.5px;color:#877551;text-align:center;line-height:1.7}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#fdf6ea;display:flex;align-items:center;justify-content:center;padding:24px;">
+ <div style="max-width:400px;width:100%;text-align:center;">
+  <div style="font-size:15px;letter-spacing:4px;opacity:.65;margin-bottom:14px;">专 属 测 试 入 口</div>
+  <div style="font-size:26px;font-weight:700;line-height:1.4;margin-bottom:10px;">测测你家猫是哪种人格</div>
+  <p style="font-size:14px;opacity:.75;line-height:1.7;margin:0 0 22px;">下单后你会收到一个8位专属测试码<br>粘贴或输入到下面，就能开始测试</p>
+  <input id="gateCode" placeholder="输入8位测试码" autocomplete="off" autocapitalize="characters"
+   style="width:100%;box-sizing:border-box;padding:15px;font-size:19px;text-align:center;letter-spacing:3px;border-radius:12px;border:2px solid #f76b8a;background:rgba(127,127,127,.08);color:inherit;outline:none;">
+  <div id="gateErr" style="height:22px;color:#e5484d;font-size:13px;margin-top:8px;"></div>
+  <button id="gateBtn" style="width:100%;padding:15px;font-size:17px;font-weight:700;border:none;border-radius:12px;background:#f76b8a;color:#fff;cursor:pointer;">开始测试</button>
+  <p style="font-size:12px;opacity:.55;margin-top:18px;line-height:1.7;">还没有测试码？回小红书店铺下单后自动发货<br>一码一人，请勿转发给他人</p>
+ </div>
+</div>
+
+<div class="wrap">
+<div id="cover" class="cover">
+<div class="kicker">猫 格 测 试</div>
+<h1>测测你家猫<br>是哪种<em>人格</em>？</h1>
+<p class="sub">它看你的眼神里，到底藏着「主子」「饭票」还是「真爱」？凭日常行为，测出它的真实猫格。</p>
+<p class="sub">最后4题测你自己，出你和它的<strong>主宠CP匹配度</strong>。</p>
+<button class="btn" onclick="start()">替主子开始测试 →</button>
+<p class="meta">共20题 · 约2分钟 · 10种猫格 + CP报告</p>
+</div>
+
+<div id="quiz" class="hide">
+<div class="progress"><i id="bar" style="width:0%"></i></div>
+<div class="qcount" id="qcount"></div>
+<div class="qphase" id="qphase"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav">
+<button id="prevBtn" onclick="prev()">← 上一题</button>
+<button id="nextBtn" class="next" onclick="next()">下一题 →</button>
+</div>
+<p style="font-size:12px;color:#a3906d;text-align:center;margin-top:10px;">先点选一个答案，再点下一题；选错了可以返回上一题改</p>
+</div>
+
+<div id="result" class="hide"></div>
+</div>
+<script>
+const TYPES={
+ZC:{name:"高冷总裁猫",tags:["高冷","主子气场","爱答不理","巡视领地"],cp:"主仆分明型CP",cpdesc:"别怀疑，在它心里你就是它的生活助理。但总裁的心也是肉长的：它偶尔赏你的一个蹭头，是打工人一整年的年终奖。",
+desc:"你家这位，走的是霸道总裁路线。它不是不爱你，是爱你的方式比较高级——用眼角看你。",
+traits:"回家不迎接、叫它看心情、在家巡视像查岗，你坐它的位置它会用眼神让你起来。领地意识极强，家里的一切（包括你）都是它的资产。别强行抱，它主动靠近的那一下，顶你强抱一百次。给它体面，它给你全世界（偶尔）。",
+quote:"「它不是高冷，它只是觉得，爱要矜贵一点。」",
+core:"【性格底色】天生的领地之主，自我边界极强。它认定家里的一切都有归属秩序，而它排第一。你以为的冷淡，其实是它在维持体面——总裁的情绪，从不外包。",
+love:"【它爱你的方式】不粘、不闹、不表白。它爱你的证据藏在细节里：你回家时它恰好出现在客厅、你睡着时它睡在房门口、它把最喜欢的玩具叼到你拖鞋边。总裁的爱不挂在嘴上，挂在行动的年终总结里。",
+weak:"【它的雷区】强行抱、强行亲、当着客人的面让它营业。这三件事会让它记仇一整天。它的信任一旦被冒犯，要用三倍的时间和罐罐才能修复。",
+tips:"【相处之道】①伸手之前先让它闻闻，得到许可再摸，这是总裁的会客礼仪。②给它一个高处专座，它的巡视欲满足了，脾气能好一半。③它主动靠近时立刻停下手里的事——总裁的召见，过期不候。",
+letter:"【它写给你的一封信】两脚兽：我不说，不代表我不在意。你晚归的每一晚，我都在窗边确认过你的车灯。罐罐可以少吃一口，但你，不许消失。——你家的主子"},
+NR:{name:"粘人小奶猫",tags:["粘人精","跟屁虫","踩奶","分离焦虑"],cp:"连体婴型CP",cpdesc:"你上厕所它都要守门，你出门它在门口等。你以为是你养了它，其实是它把你当成了全世界——这份CP，甜到有点沉重，但你甘之如饴。",
+desc:"恭喜你，你养的不是猫，是一块会呼噜的膏药。你在哪，它在哪；你坐下，它上腿；你躺下，它上胸口。",
+traits:"跟脚走路、踩奶、扒门、你洗澡它在门外叫到像被抛弃。安全感全来自你，你的味道就是它的定心丸。出门前留件你的旧衣服给它；别嫌它粘，老了你会怀念这段被需要的日子。",
+quote:"「它粘的不是你，是它认定的全世界。」",
+core:"【性格底色】安全感需求拉满的小朋友型猫格。它把「和你在一起」当成世界运行的基本规则，一旦规则被打破（你出门），它的世界就开始下雨。",
+love:"【它爱你的方式】全身心的：用体温、用呼噜、用踩奶、用守在浴室门口的忠诚。它爱得毫无保留，所以你会觉得被需要——这种被全心依赖的感觉，是很多人养猫一生的高光。",
+weak:"【它的雷区】长时间分离和冷落。独自在家太久，它会焦虑、乱叫、食欲下降。出差超过两天，一定要安排它熟悉的人来陪它说说话。",
+tips:"【相处之道】①出门前留一件穿过的旧衣服在它窝里，你的味道能安抚它大半天。②回家第一件事先摸它再放包，它等这一刻等了一整天。③给它准备一个能看见你的固定小窝，减少它满屋找你的奔波。",
+letter:"【它写给你的一封信】你出门的每一分钟我都在数。你身上的味道淡一点，我的心就空一点。答应我，回家的时候第一个抱我，好不好？——你的小尾巴"},
+GF:{name:"干饭王者猫",tags:["干饭第一","听声辨罐","圆润富态","为吃营业"],cp:"饭搭子型CP",cpdesc:"你俩的感情，七成是在饭桌上建立的。它爱你吗？爱。但它爱你的方式，是第一个冲向饭碗，又回头看你跟没跟上。民以食为天，猫也是。",
+desc:"在你家，罐头拉环的声音就是圣旨。这位主子对世界的全部热情，都可以在饭点准时点燃。",
+traits:"听得懂冰箱门、跑得过闹钟、吃自己的还要惦记你的。人生信条简单粗暴：没有什么是一顿罐罐解决不了的，如果有，就两顿。用饭点建立规律作息，但王者的腰围也要管理——爱它，就别把它喂成煤气罐罐。",
+quote:"「它对你的爱有几分？看它给你留没留最后一口。」",
+core:"【性格底色】目标感极强的享乐主义者。它的情绪开关只有一个：吃。吃饱了世界和平，吃不上就开始营业讨饭，演技和毅力都是影帝级。",
+love:"【它爱你的方式】它把「和你一起吃饭」当作最高规格的陪伴。你开饭它到场，你吃零食它围观——别嫌它馋，在猫的语言里，愿意陪你吃饭，就是愿意把命里的快乐分你一半。",
+weak:"【它的雷区】饿。和克扣罐罐。以及在它面前吃独食还不给它闻。干饭王者的底线很低也很硬：什么都可以谈，先把饭落实了。",
+tips:"【相处之道】①定点定量，别用零食回应每一次讨饭，它会把你的心软换算成加餐规则。②把一部分口粮放进漏食玩具里，让它动脑动手，干饭和减肥可以兼得。③每月称一次体重，王者可以富态，但不能超载。",
+letter:"【它写给你的一封信】我知道我圆，但你有没有想过，我的每一斤，都是对这个家的信任？吃得下、睡得着、信得过你，我才敢长这么胖。——你的饭搭子"},
+YX:{name:"夜行跑酷猫",tags:["夜猫子","半夜蹦迪","精力过剩","飞檐走壁"],cp:"夜猫子联盟CP",cpdesc:"凌晨三点，它在客厅开运动会，你在床上听全场直播。你俩的CP感来自同一种作息紊乱：它负责跑，你负责醒，配合得天衣无缝。",
+desc:"白天睡成一张猫饼，半夜活成一道闪电。你家的夜，从来不属于你，属于它的跑酷赛道。",
+traits:"半夜冲刺、扑脚、开柜子、把小物件挨个推下桌听响。不是不爱睡，是夜晚的安静让它觉得全世界都是它的游乐场。睡前陪它疯玩15分钟放电，再喂一顿夜宵，你的后半夜就有救了。",
+quote:"「白天它在充电，夜里它在统治世界。」",
+core:"【性格底色】精力严重过剩的运动型猫格，猎手基因拉满。它的快乐来自速度、跳跃和征服高处，白天的安静只是假象——那是运动员在养精蓄锐。",
+love:"【它爱你的方式】它半夜扑你的脚、把玩具叼上你的床，不全是捣乱——在它的逻辑里，最好的猎物和战利品，要第一时间分享给最重要的同伴。你的脚，是它选定的演习场，也是它的信任状。",
+weak:"【它的雷区】无聊。精力没处释放的跑酷猫会自己找项目：拆窗帘、开柜子、把桌上的东西逐个推下去听响。它的破坏力，和它的无聊程度成正比。",
+tips:"【相处之道】①睡前固定15分钟高强度逗猫，把电放干，这是全家安睡的头等大事。②放电后喂一顿小夜宵，模拟「狩猎—进食—睡觉」的天然节律。③给它垂直空间：猫爬架、高处通道，跑酷有赛道，就不拆赛场。",
+letter:"【它写给你的一封信】凌晨三点的客厅是我的天下，但我跑过你房门时，其实每次都放轻了脚步。你睡吧，我守夜。——你的夜巡者"},
+DX:{name:"胆小躲躲猫",tags:["胆小","慢热","躲藏高手","信任难得"],cp:"慢慢来型CP",cpdesc:"它把心门开得很慢，但只为你一个人留了门缝。这份CP不轰轰烈烈，却最珍贵：它每一次主动走近你，都是鼓起了天大的勇气。",
+desc:"你家这位是社恐本恐。门铃一响它就消失，有客来访它就隐形，全家找猫是每周固定节目。",
+traits:"躲床底、钻衣柜、被吓到炸毛，对新事物的接受周期以月计。不是不亲人，是它的信任要一克一克地攒，攒够了才肯交出来。永远别强行把它从藏身处拽出来社交。你蹲下来等，它总会自己走过来的。",
+quote:"「它的爱很小声，你要蹲下来才听得见。」",
+core:"【性格底色】高敏感型猫格，雷达全天候开着，一点风吹草动都要评估三遍。它的胆小不是缺陷，是它保护自己的方式——慢，是它确认世界安全的节奏。",
+love:"【它爱你的方式】它爱得小心翼翼：先在远处看你，再在你不注意时靠近，最后在你睡着时，悄悄睡到离你最近的地方。它给你的每一分信任，都是它克服恐惧换来的，含金量最高。",
+weak:"【它的雷区】突然的巨响、陌生人的强行接触、被从藏身处硬拽出来。这三件事会让它之前攒的信任一次清零，重新攒要好几个星期。",
+tips:"【相处之道】①永远给它留一个不被打扰的藏身角，那是它的安全屋。②用食物和玩具做脱敏，一次只进步一点点，绝不赶进度。③客人来时提前把它安置到安静的房间，别让它独自面对全场的热情。",
+letter:"【它写给你的一封信】世界好吵，人好多，我只敢相信你一个。你蹲下来等我的样子，我都记得。我走得慢，但我一直在向你走来。——你的小胆小鬼"},
+TX:{name:"好奇侦探猫",tags:["好奇心爆棚","开箱必到","拆家预警","十万个为什么"],cp:"探险搭档型CP",cpdesc:"你买回来的每个快递，它比你先验货；你藏起来的每个零食，它比你更清楚位置。你俩过日子，像合开了一家侦探社，你负责赚钱，它负责破案。",
+desc:"你家没有秘密，因为任何新东西出现三分钟内，必被这位侦探全方位勘查、试咬、盖章。",
+traits:"快递必检、袋子必钻、水杯必尝，你上厕所它都要监工。世界对它来说是个巨大的未拆封盲盒，不看完最后一页决不罢休。把危险品收好，把好奇心留给它：纸箱、猫抓板、新玩具，轮着来，它能快乐一整年。",
+quote:"「它不是手欠，它只是在认真地认识这个家。」",
+core:"【性格底色】天生的探索家，智商和手速双在线。它的世界观是：没拆过的东西等于不存在，没去过的地方等于没领地。好奇心是它的出厂设置，关不掉。",
+love:"【它爱你的方式】它对你的生活保持最高级别的关注：你吃什么它要闻，你拿什么它要看，你去哪它要跟。这种「查岗式」的在意，其实是它在说：你的事，就是我的事。",
+weak:"【它的雷区】无聊和被忽视。好奇心没处安放的侦探猫，会自己立案：咬数据线、开抽屉、研究马桶水箱。它的搞破坏，大多是闲出来的。",
+tips:"【相处之道】①每周给它一个新纸箱或新玩具，侦探需要新案子。②危险品、药品、线绳全部收进带锁的柜子，它的好奇心没有刹车。③陪它玩寻宝游戏：把零食藏在家里各处，让它正经破一次案。",
+letter:"【它写给你的一封信】我把这个家翻了个遍，每一个角落都有你的味道。我得出结论了：这里很安全，你很好，我要一直住下去。——你的首席侦探"},
+FX:{name:"佛系养老猫",tags:["佛系","能躺不坐","岁月静好","情绪稳定"],cp:"岁月静好型CP",cpdesc:"它不闹你，你不扰它，阳光好的下午一起在窗边发呆。你俩的相处没有大起大落，只有一种默契：什么都不做，也很幸福。",
+desc:"这位已经看透了猫生。年纪轻轻（或者真的不年轻了）就过上了退休生活：晒太阳、睡长觉、干饭随缘。",
+traits:"一天睡18个小时，换姿势都懒，玩具在眼前滚过去，它只抬一下眼皮。无欲无求不是冷漠，是通透——它早就不跟世界较劲了。定期体检比逗猫更重要；陪它晒太阳，就是陪它过最好的日子。",
+quote:"「它教会你的，是慢慢来的智慧。」",
+core:"【性格底色】通透的长者型猫格，情绪稳定到近乎禅定。它不争宠、不闹事、不内耗，用最省电的方式过一生——很多人的终极状态，它天生就有。",
+love:"【它爱你的方式】它的爱是陪伴的底色：不抢镜，但一直在。你看电视它在旁，你工作它在侧，你老了，它大概率还用同样的姿势趴在同样的位置。这种长情，比热烈更难得。",
+weak:"【它的雷区】生活节奏的剧烈变化：搬家、换主人作息、大吵大闹的家庭氛围。佛系猫的平静需要稳定的环境来供养，乱，就是它最大的压力。",
+tips:"【相处之道】①每年至少一次全面体检，佛系猫不舒服也很少闹，早发现靠的是检查不是观察。②帮它维持体重和关节：台阶垫、防滑垫安排上，让它优雅地老去。③多陪它晒太阳、慢慢梳毛，这是它最享受的顶级待遇。",
+letter:"【它写给你的一封信】别总是急。饭要慢慢吃，觉要好好睡，日子要一天一天过。我陪你这么久，就是想教你这一件事。——你的老伙计"},
+XZ:{name:"戏精话痨猫",tags:["话痨","戏精","有问必答","表情包本包"],cp:"相声搭档型CP",cpdesc:"你说一句，它回一句，你俩每天都在说单口相声。它是你最好的聊天搭子——虽然你永远不知道它在说什么，但语气一次比一次认真。",
+desc:"你家这位是天生的演员加话痨。饿了叫、闷了叫、看见你叫、没看见你也叫，每一声的语调还都不一样。",
+traits:"对答如流、翻肚打滚求关注、演技浮夸到能拿奖。它的世界需要观众，而你，是它唯一的头号粉丝兼金主。多回应它，它说什么你都接一句，你们的关系会在一来一回里越来越铁。",
+quote:"「它每天有那么多话，其实每句都是在喊你的名字。」",
+core:"【性格底色】表现欲和表达欲双爆棚的社交型猫格。它坚信沟通能解决一切问题，包括饿。它还是天生的气氛组：家里太安静？不存在的。",
+love:"【它爱你的方式】它把一天里发生的所有事都讲给你听：看见鸟了、吃饱了、无聊了、想你了。它的话痨只对认定的人开放——在外人面前，它可是很端着的。被它唠叨，是专属待遇。",
+weak:"【它的雷区】被无视。你回应它，它能开心半天；你长期戴着耳机不理它，它会越叫越响、甚至开始用拆家来吸引注意。戏精的崩溃，都是从没观众开始的。",
+tips:"【相处之道】①它叫你就回一句，哪怕是敷衍的「嗯」，它要的是互动感。②每天留一段专属聊天加陪玩时间，戏精的日常营业额要给足。③家里来客人时让它适当露脸社交，它的表演欲满足了，晚上能消停很多。",
+letter:"【它写给你的一封信】我每天跟你说那么多话，你听不懂没关系，我就想让你知道：我醒着的每个小时，都在想你。明天也要听我说话哦。——你的小话痨"},
+LZ:{name:"独立浪子猫",tags:["独立","来去自由","深藏感情","江湖气"],cp:"君子之交型CP",cpdesc:"它不粘你，也不疏远你，像一位住在你家的老朋友。你俩的感情不写在脸上，写在它每次出门浪完、还是准时回家的脚步里。",
+desc:"这位主子有自己的江湖。可以自己玩一整天，也能突然消失到阳台角落沉思，但饭点和你，它从不缺席。",
+traits:"自娱自乐满级，不需要人陪也不排斥人陪，情绪稳定得像个成年人。它的爱是克制的：不占有、不纠缠，但认准了你，就不会认第二个家。尊重它的独处，它回头找你的那一刻，含金量最高。",
+quote:"「它走得再远，回家的路一直记得。」",
+core:"【性格底色】成熟独立的成年人型猫格，自理能力满级，情绪从不外包。它有自己的生活半径和节奏，你只是它人生——不，猫生里最重要的合伙人，不是全部。",
+love:"【它爱你的方式】克制而长久。它不会天天粘着你证明什么，但你生病时它会出现，你晚归时它在等，它用「一直在」代替「很热烈」。这种爱，经得起时间。",
+weak:"【它的雷区】过度干涉和查岗式养猫。它的独处时间被频繁打断，会明显烦躁、躲得更远。爱它，就要接受它有一部分世界不向你开放。",
+tips:"【相处之道】①尊重它的独处，它主动来找你的时段，全心陪它。②给它一个专属领地（垫子/房间一角），全家都不去打扰。③出门浪（阳台/窗边）的时间给足，它回望你的那一眼，就是它的情书。",
+letter:"【它写给你的一封信】我不说想你，但我每次出去看世界，最后都回来了。因为我知道，灯开着的地方，有你在等。——你的老朋友"},
+TS:{name:"治愈天使猫",tags:["治愈系","察言观色","暖心","情绪价值拉满"],cp:"灵魂伴侣型CP",cpdesc:"你难过时它第一个发现，你生病时它守在床边。它好像天生就懂你——这不是普通的宠物和主人，这是两个灵魂在互相治愈。",
+desc:"你家这位是披着猫皮的小天使。你情绪低落时它会安静地贴过来，你加班晚归时它在门口等，你哭的时候，它把头轻轻搁在你手上。",
+traits:"感知情绪、主动贴贴、用呼噜声给你做心理按摩。它的温柔不是训练出来的，是天生的共情力——它把你的感受，放在了自己的前面。好好珍惜，也好好回应它。被治愈的人，也要记得治愈它。",
+quote:"「你以为是你收养了它，其实是它收留了你的情绪。」",
+core:"【性格底色】共情力天花板的治愈型猫格。它对人的情绪变化极其敏锐，谁难过、谁生病、谁在硬撑，它往往比当事人还先知道。天赋这种东西，猫也有。",
+love:"【它爱你的方式】它爱得像个小大人：你哭它贴过来，你病它守床边，你熬夜它陪到最后。它把自己的呼噜声当药，一遍遍开给你。这种猫一辈子可能只遇见一次，请务必珍惜。",
+weak:"【它的雷区】主人长期的负面情绪。它会吸收你的焦虑，你一直不开心，它也会跟着食欲下降、变得黏人不安。照顾好你自己，就是照顾它。",
+tips:"【相处之道】①对它也要「报喜」：开心时多抱抱它，让它知道你好起来了。②给它留足独处和睡觉的时间，治愈者也需要回血。③每年体检别落下，它的身体和它的心一样，都要被好好照顾。",
+letter:"【它写给你的一封信】你难过的味道，我闻得出来。你不用跟我解释，也不用在我面前坚强。靠过来吧，我的呼噜声，今天也为你留着。——你的小天使"}
+};
+const Q=[
+["你下班/回家开门时，它通常在干什么？",[["在门口等着，一开门就蹭腿",["NR","TS"]],["远远看一眼，继续睡/继续舔毛",["ZC","FX"]],["听见声音先躲起来，确认是你才出来",["DX","LZ"]],["冲过来围着你叫，像在汇报一天",["XZ","NR"]]]],
+["你叫它的名字，它一般什么反应？",[["耳朵动一下，懒得抬头",["ZC","FX"]],["立马回应，还回叫一声",["XZ","NR"]],["飞奔过来",["NR","TS"]],["假装没听见，但尾巴尖在摇",["LZ","ZC"]]]],
+["家里来客人了，它会？",[["消失，客人走了才出来",["DX","LZ"]],["出来巡视一圈，看谁都像下属",["ZC","TX"]],["凑上去社交，谁都能摸",["TS","XZ"]],["躲在高处全程围观",["TX","DX"]]]],
+["到了饭点，它的表现是？",[["提前半小时就开始蹲守饭碗",["GF","XZ"]],["不慌不忙，我吃它也吃",["FX","LZ"]],["跟着你满屋转，叫到你开罐为止",["GF","NR"]],["要哄要请，才慢悠悠过来",["ZC","GF"]]]],
+["你坐下/躺下后，它最常做的事是？",[["立刻上身，找个位置趴好",["NR","TS"]],["在你旁边但保持一点距离",["LZ","FX"]],["在你脚边表演打滚求关注",["XZ","NR"]],["看你一眼，去睡自己的窝",["ZC","DX"]]]],
+["半夜两三点，你家通常是什么画风？",[["安静如鸡，它睡得比我还沉",["FX","ZY0"]],["客厅有跑酷声，我已经习惯了",["YX","TX"]],["它会来叫醒我/踩醒我",["YX","GF"]],["它睡在我枕边，呼吸声很治愈",["TS","NR"]]]],
+["你拿出一个新买的东西（快递/袋子），它会？",[["第一个冲上去检查、闻、钻",["TX","XZ"]],["远远观望，确认安全再靠近",["DX","TX"]],["毫无兴趣，看都不看",["FX","ZC"]],["直接占为己有，躺上去",["ZC","GF"]]]],
+["你心情不好/哭的时候，它会？",[["凑过来贴着我，安静待着",["TS","NR"]],["好像没发现，该干嘛干嘛",["LZ","FX"]],["被我的情绪吓到，躲远一点",["DX","YX"]],["用叫声/蹭头试图打断我",["XZ","TS"]]]],
+["它一天的睡眠画风是？",[["能睡18小时，姿势销魂",["FX","GF"]],["白天睡、晚上精神",["YX","LZ"]],["睡得很浅，一有动静就醒",["DX","TX"]],["必须挨着人/在人旁边睡",["NR","TS"]]]],
+["你摸它的时候，翻车率高吗？",[["摸两下就翻脸，前一秒享受后一秒咬",["ZC","YX"]],["随便摸，脾气好得不像猫",["TS","FX"]],["只给摸它指定的部位，规矩很多",["ZC","LZ"]],["主动把肚皮/下巴送过来让你摸",["NR","XZ"]]]],
+["家里出现小虫子/激光点/新玩具，它会？",[["瞬间切换猎手模式，不抓到不罢休",["YX","TX"]],["看两眼，没兴趣",["FX","ZC"]],["吓一跳，先撤退再观察",["DX","NR"]],["玩两下就回来找我邀功",["XZ","TS"]]]],
+["你出门几个小时回家，它的态度像？",[["像分别了一年，粘着不撒手",["NR","XZ"]],["像分别了五分钟，淡定如常",["LZ","FX"]],["先闻闻我身上有没有别的猫味",["TX","ZC"]],["带着点小委屈，叫声都变了",["TS","DX"]]]],
+["它最常待的位置是？",[["家里最高处，俯瞰众生",["ZC","TX"]],["我身边方圆一米内",["NR","TS"]],["阳光最好的窗边/阳台",["FX","LZ"]],["纸箱/袋子/各种奇怪的角落",["TX","DX"]]]],
+["对于洗澡、剪指甲这种事，它配合吗？",[["全程抗争，像在拆家",["YX","JH0"]],["认命型，委屈但不挣扎",["DX","FX"]],["看心情，心情好随便弄",["LZ","ZC"]],["叫得撕心裂肺，演技拉满",["XZ","GF"]]]],
+["它跟你说话（喵喵叫）的频率是？",[["几乎不叫，高冷到底",["ZC","LZ"]],["有事才叫，句句重点",["GF","FX"]],["天天聊，我说话它必回",["XZ","NR"]],["开心也叫、难过也叫，情绪全在声里",["TS","XZ"]]]],
+["最后一个猫的问题：你觉得它看你的眼神最像？",[["看下属/看臣民",["ZC","QM0"]],["看妈妈/看全世界",["NR","TS"]],["看饭票，但带点真感情",["GF","XZ"]],["看老朋友，平平淡淡",["LZ","FX"]]]]
+];
+const OQ=[
+["轮到你了：你回家后的第一件事通常是？",[["先找猫，抱抱吸吸再说",3],["先吃饭/先瘫一会儿",1],["先收拾屋子/忙自己的事",2],["先看手机，猫来了再理",1]]],
+["你的作息更像哪种？",[["早睡早起，很规律",2],["夜猫子，越晚越精神",3],["看情况，猫醒我醒",3],["随缘，困了就睡",2]]],
+["你对「粘人」的态度是？",[["求之不得，越粘越好",3],["喜欢，但也要有自己的空间",2],["有点怕太粘，我比较独立",1],["我粘猫比猫粘我还多",3]]],
+["你最希望和猫一起过的日子是？",[["热热闹闹，天天有互动",3],["安安静静，互相陪伴就好",3],["它自由我也自由，各自安好",2],["吃好喝好，一起长胖",2]]]
+];
+let step=0,answers=null;
+function start(){document.getElementById('cover').classList.add('hide');document.getElementById('quiz').classList.remove('hide');answers=new Array(total()).fill(-1);show();}
+function total(){return Q.length+OQ.length;}
+function show(){
+ const isOwner=step>=Q.length;
+ document.getElementById('bar').style.width=(step/total()*100)+'%';
+ document.getElementById('qcount').textContent=(step+1)+' / '+total();
+ document.getElementById('qphase').textContent=isOwner?'主 宠 C P · 测 测 你 自 己':'猫 格 测 试 · 它 的 日 常';
+ const item=isOwner?OQ[step-Q.length]:Q[step];
+ document.getElementById('qtext').textContent=item[0];
+ const box=document.getElementById('opts');box.innerHTML='';
+ item[1].forEach(function(o,i){
+  const b=document.createElement('button');b.className='opt'+(answers[step]===i?' sel':'');b.textContent=o[0];
+  b.onclick=function(){answers[step]=i;show();};
+  box.appendChild(b);});
+ document.getElementById('prevBtn').disabled=(step===0);
+ const nb=document.getElementById('nextBtn');
+ nb.disabled=(answers[step]===-1);
+ nb.textContent=(step===total()-1)?'查看猫格报告 →':'下一题 →';
+}
+function prev(){if(step>0){step--;show();}}
+function next(){if(answers[step]===-1)return;if(step>=total()-1){finish();}else{step++;show();}}
+function calcAll(){const s={};let cpv=0;answers.forEach(function(ai,qi){if(ai<0)return;if(qi<Q.length){const o=Q[qi][1][ai];o[1].forEach(function(k,idx){if(TYPES[k]){s[k]=(s[k]||0)+(idx===0?2:1);}});}else{cpv+=OQ[qi-Q.length][1][ai][1];}});return {scores:s,cp:cpv};}
+function finish(){
+ document.getElementById('quiz').classList.add('hide');
+ const calc=calcAll(),scores=calc.scores,cp=calc.cp;
+ let arr=Object.keys(TYPES).map(function(k){return [k,scores[k]||0];}).sort(function(a,b){return b[1]-a[1];});
+ const top=arr[0],second=arr[1],t=TYPES[top[0]];
+ const pct=Math.min(97,74+top[1]);
+ const cppct=Math.min(98,Math.max(71,68+cp*2+Math.round(top[1]/2)));
+ document.getElementById('result').innerHTML=
+ '<div class="poster"><div class="lab">你 家 猫 的 人 格 是</div>'
+ +'<div class="pct">'+pct+'%</div>'
+ +'<div class="rname">《'+t.name+'》</div>'
+ +'<div class="tags">'+t.tags.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'
+ +'<div class="sec"><p style="font-size:16px;">'+t.desc+'</p></div>'
+ +'<div class="sec"><p>'+t.core+'</p></div>'
+ +'<div class="sec"><h3>猫 格 画 像</h3><p>'+t.traits+'</p></div>'
+ +'<div class="sec"><p>'+t.love+'</p></div>'
+ +'<div class="sec"><p>'+t.weak+'</p></div>'
+ +'<div class="sec"><p>'+t.tips+'</p></div>'
+ +'<div class="cpbox"><div style="font-size:12px;letter-spacing:2px;color:#e8b34b;">你 和 它 的 主 宠 C P</div>'
+ +'<div style="display:flex;align-items:baseline;gap:12px;margin-top:6px;"><span class="cpp">'+cppct+'%</span><span class="cpt">'+t.cp+'</span></div>'
+ +'<p>'+t.cpdesc+'</p></div>'
+ +'<div class="sec"><p>'+t.letter+'</p></div>'
+ +'<div class="quote">'+t.quote+'</div></div>'
+ +'<div class="second">它的隐藏副人格是：《'+TYPES[second[0]].name+'》</div>'
+ +'<button class="btn ghost" onclick="location.reload()">再测一次</button>'
+ +'<div class="foot">趣味测试 · 结果仅供娱乐，不能替代兽医与行为咨询<br>截图你家猫的猫格，看看朋友家的猫是什么格</div>';
+ document.getElementById('result').classList.remove('hide');
+ window.scrollTo(0,0);
+}
+</script>
+
+<script>
+(function(){
+ var HASHES=new Set(["1077553e", "13d798b0", "13d8170", "1574ddec", "15cd02fc", "162c3c26", "17629aee", "1d19d68c", "1d381b0f", "1e5b21ec", "1e9d1025", "20274c6d", "211f990", "212f010a", "22b6b044", "22f8b998", "23b02a89", "23dbec9d", "25b322a9", "2910dfb", "29819e1d", "2b2f58b2", "2c4a86f", "2e5d7a79", "2f05797f", "2fc22ff0", "30050914", "328004d9", "32ced19f", "32d10725", "33100e8d", "3478ce82", "36d44553", "370eff58", "371195c3", "373fda98", "381aea41", "3900736f", "39e45763", "3ad00966", "3ba26951", "3c5d73cf", "3c9ca491", "3deb7726", "3df409fb", "3fa0730f", "404ec459", "40657a5f", "42c153a", "43458804", "4409091b", "464e2f81", "49982927", "4db6f1e6", "4f1eb692", "4fac849b", "513f35bb", "56afaeb5", "56dddd03", "5bfa4f82", "5cd24eec", "5cfa4c59", "5f20a0d2", "5fe4286d", "6021366f", "61e2e2b3", "625c4584", "62b5f78f", "6342c775", "651e12fa", "67407154", "6778ea76", "67cfa0bf", "696be63e", "6b33a4cb", "6b40b9cb", "6b4d0e3c", "6b628da5", "6c7c08df", "6c82706d", "6d8e1e36", "6e0f1d44", "71390a4e", "73956b9c", "743ae90", "75ef2671", "76ac963", "778aa4bb", "7824b9c", "78308db6", "7a6eaeec", "7b3cf101", "7fa8132c", "805294ef", "806fe32f", "81fee6e0", "835a403b", "83d4c8fe", "84e7d608", "863511d2", "869bc454", "8855519", "8a67183a", "8b366cb2", "8bf09364", "8ef31069", "8ef578c0", "8fbe014b", "91329a71", "913c942c", "918d5443", "91912570", "93279aec", "9363cb99", "93aa652d", "974bff0a", "99303a25", "9d8e313e", "9dcfc11a", "a0385193", "a21e17d0", "a26011a9", "a2d4709e", "a3752441", "a38dc5aa", "a4a8d94f", "a4ff1f6d", "a700c725", "a7195bb4", "a81c98e2", "a94af30a", "aa4a4044", "ac3a4633", "ad70d06b", "ae4e90e0", "b199c207", "b1ec793d", "b4ca0720", "b587483d", "b5fd48fc", "b87c8569", "ba0b8cd8", "ba0bbcbc", "ba5bb3cf", "baea0b7d", "bbc25fe5", "bd936811", "bf36c671", "c048cdb1", "c0f9cee0", "c108edab", "c1e408af", "c567e273", "c6fd498c", "c6feb2dd", "c728bb0c", "c79a0eb2", "c8725321", "cbbebf5f", "ce776f65", "cf0a4b58", "d00d823b", "d2a33851", "d2df5dd", "d39a9e57", "d56f3265", "d6110e8b", "d647bfdc", "d7021a57", "dad13949", "db660a43", "dc0d55fc", "dc0e4ed6", "dc1b530d", "dc8d74db", "dd219683", "e1db3d2d", "e1e10e29", "e24678f4", "e351b576", "e42bf8c8", "e450e832", "e4bfed0c", "e4cf95b0", "e6ac2542", "e6aca682", "eba4db41", "ed2953fa", "edf4785f", "f192f40", "f471438f", "f526bb54", "f6de2fbb", "f814a450", "f970713", "fc927be", "fcd62a7f", "fea2c2a1", "ff366786", "ff823a86"]), KEY="gate_ok_cat";
+ function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16);}
+ function ok(code){
+   code=(code||"").toUpperCase().replace(/[\s\-]/g,"");
+   if(code.length!==8) return false;
+   return HASHES.has(fnv(code));
+ }
+ var gate=document.getElementById("gate");
+ if(localStorage.getItem(KEY)==="1"){ gate.style.display="none"; return; }
+ document.getElementById("gateBtn").addEventListener("click",function(){
+   var v=document.getElementById("gateCode").value;
+   if(ok(v)){ localStorage.setItem(KEY,"1"); gate.style.display="none"; }
+   else{ document.getElementById("gateErr").textContent="测试码不对，检查一下有没有输错（8位字母数字）"; }
+ });
+ document.getElementById("gateCode").addEventListener("keydown",function(e){ if(e.key==="Enter") document.getElementById("gateBtn").click(); });
+})();
+</script>
+</body>
+</html>
